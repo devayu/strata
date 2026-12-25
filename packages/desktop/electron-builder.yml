@@ -1,6 +1,6 @@
 appId: dev.strata.app
-productName: strata
-copyright: Copyright © 2026 strata contributors
+productName: Strata
+copyright: Copyright © 2026 Offspace Studio
 asar: true
 
 directories:
@@ -72,7 +72,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: strata
+  shortcutName: Strata
 
 portable:
   artifactName: "${productName}-${version}-win-${arch}-portable.${ext}"

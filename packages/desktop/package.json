@@ -2,7 +2,8 @@
   "name": "@strata/desktop",
   "version": "0.1.0",
   "private": true,
-  "description": "Cross-platform Electron desktop shell (macOS & Windows) for strata",
+  "author": "Offspace Studio",
+  "description": "Cross-platform Electron desktop shell (macOS & Windows) for Strata",
   "main": "dist/main.cjs",
   "scripts": {
     "build:ts": "node scripts/build.mjs",

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 460" width="1344" height="460">
+  <defs>
+    <!-- Deep Roasted Oxblood Espresso Base -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140503"/>
+      <stop offset="56%" stop-color="#1D0704"/>
+      <stop offset="100%" stop-color="#2E0A05"/>
+    </linearGradient>
+
+    <!-- Warm Ember Glow -->
+    <radialGradient id="ember" cx="76%" cy="72%" r="48%">
+      <stop offset="0%" stop-color="#E5481F" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#9A220B" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#140503" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Luminous Vermilion-to-Bone Diagonal Strata Beam 1 -->
+    <linearGradient id="beam1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6B1607" stop-opacity="0.1"/>
+      <stop offset="45%" stop-color="#D63F18" stop-opacity="0.92"/>
+      <stop offset="82%" stop-color="#F28558" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFF0E8" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <!-- Luminous Diagonal Strata Beam 2 -->
+    <linearGradient id="beam2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#380B05" stop-opacity="0.2"/>
+      <stop offset="38%" stop-color="#C93814" stop-opacity="0.88"/>
+      <stop offset="76%" stop-color="#FAD3C2" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <!-- Luminous Diagonal Strata Beam 3 -->
+    <linearGradient id="beam3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2B0904" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#B83210" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#E85A2C" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <!-- Subtle Print Film Grain -->
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.09"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="softNoise"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#grain)">
+    <!-- Background -->
+    <rect width="1344" height="460" fill="url(#bg)"/>
+    <rect width="1344" height="460" fill="url(#ember)"/>
+
+    <!-- Subtle Swiss Architectural Grid Hairlines -->
+    <line x1="96" y1="0" x2="96" y2="460" stroke="#FAF6F2" stroke-opacity="0.06" stroke-width="1"/>
+    <line x1="1248" y1="0" x2="1248" y2="460" stroke="#FAF6F2" stroke-opacity="0.06" stroke-width="1"/>
+
+    <!-- Monumental Diagonal Sheared Strata Light Planes (matching the exact 26.6deg logo angle) -->
+    <polygon points="710,460 1344,143 1344,238 900,460" fill="url(#beam3)"/>
+    <polygon points="820,460 1344,198 1344,284 992,460" fill="url(#beam1)"/>
+    <polygon points="945,460 1344,260 1344,330 1085,460" fill="url(#beam2)"/>
+    <polygon points="1078,460 1344,327 1344,394 1212,460" fill="url(#beam1)" opacity="0.88"/>
+
+    <!-- Upper subtle counter-strata reflection -->
+    <polygon points="890,0 1160,0 640,260 640,198" fill="#D63F18" fill-opacity="0.09"/>
+
+    <!-- EXACT Strata Logo Mark (same 3 horizontal sheared polygons as BrandLogo & StrataMark) -->
+    <g transform="translate(116, 152) scale(3.8)">
+      <polygon points="5,17 31,4 31,11.5 5,24.5" fill="#FAF6F2"/>
+      <polygon points="5,26.5 27,15.5 27,22 5,33" fill="#FAF6F2" fill-opacity="0.78"/>
+      <polygon points="11,32.5 35,20.5 35,27 11,39" fill="#E5481F"/>
+    </g>
+
+    <!-- Exact Swiss Neo-Grotesque Wordmark -->
+    <text
+      x="284"
+      y="264"
+      fill="#FAF6F2"
+      font-family="Switzer, Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif"
+      font-size="118"
+      font-weight="600"
+      letter-spacing="-4.5"
+    >Strata</text>
+
+    <!-- Quiet monospace metadata tag -->
+    <text
+      x="289"
+      y="304"
+      fill="#C8B2A7"
+      font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+      font-size="17"
+      font-weight="400"
+      letter-spacing="0.4"
+    >postgresql · mongodb workbench</text>
+  </g>
+</svg>
