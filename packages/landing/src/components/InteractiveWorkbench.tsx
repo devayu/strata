@@ -58,7 +58,7 @@ const TRIPS_BY_ID: Record<string, TripDoc> = {
     _id: '67a4e108f92c1b00148d9c2b',
     title: 'Kyoto Autumn Fieldwork',
     destination: 'Kyoto, Japan',
-    ownerEmail: 'mira@pilotplans.io',
+    ownerEmail: 'mira@kestrel.app',
     dates: 'Oct 14 – Oct 22',
     visibility: 'Team',
     collaborators: 6,
@@ -67,7 +67,7 @@ const TRIPS_BY_ID: Record<string, TripDoc> = {
     _id: '67a4e119f92c1b00148d9c4f',
     title: 'Zurich Print Press Visit',
     destination: 'Zurich, Switzerland',
-    ownerEmail: 'jonas@pilotplans.io',
+    ownerEmail: 'jonas@kestrel.app',
     dates: 'Nov 03 – Nov 07',
     visibility: 'Private',
     collaborators: 3,
@@ -76,7 +76,7 @@ const TRIPS_BY_ID: Record<string, TripDoc> = {
     _id: '67a4e142f92c1b00148d9c81',
     title: 'Lisbon Offsite Sprint',
     destination: 'Lisbon, Portugal',
-    ownerEmail: 'sara@pilotplans.io',
+    ownerEmail: 'sara@kestrel.app',
     dates: 'Nov 18 – Nov 24',
     visibility: 'Team',
     collaborators: 11,
@@ -85,7 +85,7 @@ const TRIPS_BY_ID: Record<string, TripDoc> = {
     _id: '67a4e18af92c1b00148d9d04',
     title: 'Copenhagen Studio Tour',
     destination: 'Copenhagen, Denmark',
-    ownerEmail: 'mira@pilotplans.io',
+    ownerEmail: 'mira@kestrel.app',
     dates: 'Dec 02 – Dec 05',
     visibility: 'Team',
     collaborators: 4,
@@ -152,7 +152,7 @@ const SCHEMA_FIELDS = [
   { field: 'requester', type: 'String', presence: 100, ref: null },
   { field: 'role', type: 'String (enum: 3)', presence: 100, ref: null },
   { field: 'status', type: 'String (enum: 3)', presence: 100, ref: null },
-  { field: 'tripId', type: 'ObjectId', presence: 100, ref: 'pilot.trips._id' },
+  { field: 'tripId', type: 'ObjectId', presence: 100, ref: 'fieldwork.trips._id' },
   { field: 'requestedAt', type: 'Date', presence: 100, ref: null },
   { field: 'note', type: 'String | null', presence: 67, ref: null },
 ];
@@ -443,13 +443,13 @@ export function InteractiveWorkbench() {
   }, [stagedEdits]);
 
   return (
-    <div className="strata-beam-stage rounded-xl border border-[#380B05]/80 p-3 sm:p-6 md:p-9">
+    <div className="strata-beam-stage rounded-xl border border-[#380B05]/80 p-2 sm:p-6 md:p-9">
       <div className="strata-grain" aria-hidden="true" />
 
       {/* Workbench Window */}
       <div className="relative z-10 overflow-hidden rounded-lg border border-[#EAE6E1]/90 bg-white shadow-[0_28px_72px_-16px_rgba(12,3,1,0.68),0_0_0_1px_rgba(255,255,255,0.22)]">
         {/* Window Top Chrome */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE6E1] bg-[#F7F5F2] px-3.5 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE6E1] bg-[#F7F5F2] px-3 py-2 sm:px-3.5 sm:py-2.5">
           {/* Left: Traffic lights & workspace label */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -461,7 +461,7 @@ export function InteractiveWorkbench() {
             <div className="hidden items-center gap-1.5 sm:flex">
               <StrataMark variant="light" className="h-3.5 w-3.5" />
               <span className="font-mono text-[11.5px] font-medium text-[#5C5650]">
-                {activeTab === 'postgres' ? 'commerce_demo · pg:5439' : 'pilot · mongo:27019'}
+                {activeTab === 'postgres' ? 'commerce_demo · pg:5439' : 'fieldwork · mongo:27019'}
               </span>
             </div>
           </div>
@@ -512,7 +512,7 @@ export function InteractiveWorkbench() {
                 activeTab === 'mongo' ? 'bg-[#D63F18]' : 'bg-[#C7C0B8]'
               }`}
             />
-            <span className="font-mono text-[12px]">pilot.accessrequests</span>
+            <span className="font-mono text-[12px]">fieldwork.access_requests</span>
             <span className="rounded bg-[#EFECE8] px-1.5 py-0.5 font-mono text-[10px] text-[#5C5650]">
               MongoDB
             </span>
@@ -568,18 +568,18 @@ export function InteractiveWorkbench() {
 
         {/* TAB 1: MongoDB Collection & Implicit Reference Peek */}
         {activeTab === 'mongo' && (
-          <div className="relative flex h-[476px] flex-col overflow-hidden sm:h-[448px]">
+          <div className="relative flex h-[500px] flex-col overflow-hidden sm:h-[448px]">
             {/* Unified Human Filter Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#EAE6E1] bg-white px-3.5 py-2.5">
-              <div className="flex min-w-[220px] flex-1 items-center gap-2 rounded-md border border-[#E2DDD7] bg-[#FAF9F7] px-2.5 py-1.5 focus-within:border-[#141210] focus-within:bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE6E1] bg-white px-3 py-2 sm:gap-2.5 sm:px-3.5 sm:py-2.5">
+              <div className="flex min-w-0 w-full items-center gap-2 rounded-md border border-[#E2DDD7] bg-[#FAF9F7] px-2.5 py-1.5 focus-within:border-[#141210] focus-within:bg-white sm:w-auto sm:flex-1">
                 <Search className="h-3.5 w-3.5 shrink-0 text-[#9E9790]" strokeWidth={1.65} />
                 <input
                   type="text"
                   value={mongoFilter}
                   onChange={(e) => setMongoFilter(e.target.value)}
                   placeholder="Filter: status:Pending role:EDITOR has:note"
-                  aria-label="Filter pilot.accessrequests documents"
-                  className="w-full bg-transparent font-mono text-[16px] text-[#141210] placeholder:text-[#9E9790] focus:outline-none sm:text-[12.5px]"
+                  aria-label="Filter fieldwork.access_requests documents"
+                  className="w-full min-w-0 bg-transparent font-mono text-[16px] text-[#141210] placeholder:text-[#9E9790] focus:outline-none sm:text-[12.5px]"
                 />
                 {mongoFilter && (
                   <button
@@ -652,7 +652,7 @@ export function InteractiveWorkbench() {
                 })}
               </div>
 
-              <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#6E6760]">
+              <div className="hidden items-center gap-1.5 font-mono text-[11px] text-[#6E6760] sm:flex">
                 <span className="text-[#9E9790]">$match</span>
                 <code className="rounded bg-[#EFECE8] px-1.5 py-0.5 text-[#D63F18]">
                   {compiledBson}
@@ -776,7 +776,7 @@ export function InteractiveWorkbench() {
                       <div className="flex items-center gap-1.5">
                         <ArrowUpRight className="h-3.5 w-3.5 text-[#D63F18]" strokeWidth={1.8} />
                         <span className="font-mono text-[11.5px] font-medium text-[#141210]">
-                          pilot.trips
+                          fieldwork.trips
                         </span>
                         <span className="rounded bg-[#FFF4EF] px-1.5 py-0.5 font-mono text-[10px] text-[#D63F18]">
                           inferred ref
@@ -910,7 +910,7 @@ export function InteractiveWorkbench() {
 
         {/* TAB 2: PostgreSQL Table & Fairhand Inline Redline Staged Edits */}
         {activeTab === 'postgres' && (
-          <div className="relative flex h-[476px] flex-col overflow-hidden sm:h-[448px]">
+          <div className="relative flex h-[500px] flex-col overflow-hidden sm:h-[448px]">
             {/* Query Strip */}
             <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#EAE6E1] bg-[#FAF9F7] px-3.5 py-2.5">
               <div className="flex min-w-0 items-center gap-2 font-mono text-[11.5px] text-[#5C5650]">
@@ -1073,28 +1073,28 @@ export function InteractiveWorkbench() {
               </div>
             )}
 
-            {/* Live Staging Bar (locked 42px height) */}
-            <div className="flex h-[42px] shrink-0 items-center justify-between gap-2 border-t border-[#EAE6E1] bg-[#FAF9F7] px-3.5">
+            {/* Live Staging Bar (locked 42px height on sm+) */}
+            <div className="flex min-h-[42px] shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[#EAE6E1] bg-[#FAF9F7] px-3 py-1.5 sm:h-[42px] sm:flex-nowrap sm:px-3.5 sm:py-0">
               {stagedCount > 0 ? (
                 <>
-                  <div className="flex items-center gap-2.5">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium text-[#D63F18]">
-                      <GitCommitHorizontal className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      {stagedCount} staged {stagedCount === 1 ? 'edit' : 'edits'}
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#D63F18] sm:text-[11.5px]">
+                      <GitCommitHorizontal className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                      {stagedCount} staged
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowSqlPreview((prev) => !prev)}
                       className="font-mono text-[11px] text-[#5C5650] underline decoration-[#CFC9C1] hover:text-[#141210]"
                     >
-                      {showSqlPreview ? 'Hide SQL' : 'Preview SQL'}
+                      {showSqlPreview ? 'Hide SQL' : 'SQL'}
                     </button>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
                       onClick={handleDiscardEdits}
-                      className="inline-flex items-center gap-1 rounded border border-[#E2DDD7] bg-white px-2.5 py-1 text-[12px] font-medium text-[#5C5650] transition-colors hover:border-[#CFC9C1] hover:text-[#141210]"
+                      className="inline-flex items-center gap-1 rounded border border-[#E2DDD7] bg-white px-2 py-1 text-[11.5px] font-medium text-[#5C5650] transition-colors hover:border-[#CFC9C1] hover:text-[#141210] sm:px-2.5 sm:text-[12px]"
                     >
                       <RotateCcw className="h-3 w-3" strokeWidth={1.65} />
                       Discard
@@ -1102,10 +1102,10 @@ export function InteractiveWorkbench() {
                     <button
                       type="button"
                       onClick={handleCommitEdits}
-                      className="inline-flex items-center gap-1.5 rounded bg-[#141210] px-3 py-1 text-[12px] font-medium text-white transition-colors hover:bg-[#2A2623]"
+                      className="inline-flex items-center gap-1.5 rounded bg-[#141210] px-2.5 py-1 text-[11.5px] font-medium text-white transition-colors hover:bg-[#2A2623] sm:px-3 sm:text-[12px]"
                     >
                       <span>Commit</span>
-                      <kbd className="rounded bg-white/15 px-1 py-0.5 font-mono text-[10px] text-white/90">
+                      <kbd className="hidden rounded bg-white/15 px-1 py-0.5 font-mono text-[10px] text-white/90 sm:inline">
                         ⌘S
                       </kbd>
                     </button>
@@ -1113,7 +1113,7 @@ export function InteractiveWorkbench() {
                 </>
               ) : (
                 <>
-                  <span className="font-mono text-[11.5px] text-[#5C5650]">
+                  <span className="truncate font-mono text-[11.5px] text-[#5C5650]">
                     {commitNotice ? (
                       <span className="inline-flex items-center gap-1.5 font-medium text-[#141210]">
                         <Check className="h-3.5 w-3.5 text-[#D63F18]" strokeWidth={1.8} />
@@ -1123,7 +1123,7 @@ export function InteractiveWorkbench() {
                       '5 rows loaded · 0 staged edits'
                     )}
                   </span>
-                  <span className="font-mono text-[11px] text-[#8E867E]">
+                  <span className="hidden font-mono text-[11px] text-[#8E867E] sm:inline">
                     Click any status cell to test inline redline staging
                   </span>
                 </>
@@ -1134,15 +1134,15 @@ export function InteractiveWorkbench() {
 
         {/* TAB 3: Visual Aggregation Builder */}
         {activeTab === 'aggregation' && (
-          <div className="flex h-[476px] flex-col overflow-hidden sm:h-[448px]">
+          <div className="flex h-[500px] flex-col overflow-hidden sm:h-[448px]">
             {/* Aggregation Toolbar */}
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#EAE6E1] bg-white px-3.5 py-2.5">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-[12px] font-medium text-[#141210]">
-                  pilot.accessrequests
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#EAE6E1] bg-white px-3 py-2 sm:px-3.5 sm:py-2.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="truncate font-mono text-[12px] font-medium text-[#141210]">
+                  fieldwork.access_requests
                 </span>
-                <span className="text-[#CFC9C1]">/</span>
-                <span className="font-mono text-[11.5px] text-[#7D756D] tabular-nums">
+                <span className="hidden text-[#CFC9C1] sm:inline">/</span>
+                <span className="hidden font-mono text-[11.5px] text-[#7D756D] tabular-nums sm:inline">
                   {aggResults.total} input docs · {aggMatchEditor ? '3' : '2'} active stages
                 </span>
               </div>
@@ -1376,8 +1376,9 @@ export function InteractiveWorkbench() {
             )}
 
             <div className="flex h-[42px] shrink-0 items-center justify-between gap-2 border-t border-[#EAE6E1] bg-[#FAF9F7] px-3.5 font-mono text-[11px] text-[#7D756D]">
-              <span className="truncate">Toggle $match, group field, or sort direction to recompute live</span>
-              <span className="shrink-0 tabular-nums">Total: {aggResults.total} documents</span>
+              <span className="hidden truncate sm:inline">Toggle $match, group field, or sort direction to recompute live</span>
+              <span className="truncate sm:hidden">Interactive pipeline · {aggMatchEditor ? '3' : '2'} stages</span>
+              <span className="shrink-0 tabular-nums">Total: {aggResults.total} docs</span>
             </div>
           </div>
         )}

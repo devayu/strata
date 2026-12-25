@@ -18,6 +18,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -95,7 +100,7 @@
 }
 
 .strata-wordmark-giant {
-  font-size: clamp(5rem, 19.5vw, 15.5rem);
+  font-size: clamp(4.25rem, 21vw, 15.5rem);
   background: linear-gradient(
     180deg,
     rgba(250, 246, 242, 0.24) 0%,

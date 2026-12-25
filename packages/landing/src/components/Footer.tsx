@@ -155,30 +155,30 @@ export function Footer() {
   };
 
   return (
-    <footer className="strata-footer-surface relative isolate flex min-h-[max(46rem,96svh)] flex-col overflow-hidden border-t border-[#380B05] text-[#FAF6F2]">
+    <footer className="strata-footer-surface relative isolate flex min-h-0 flex-col overflow-hidden border-t border-[#380B05] text-[#FAF6F2] sm:min-h-[max(46rem,96svh)]">
       <StrataLightCanvas />
       <div className="strata-grain" aria-hidden="true" />
 
       {/* Main closing scene framed by Swiss vertical hairlines */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 flex-col border-x border-white/[0.1] px-6 sm:px-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-4 sm:border-x sm:border-white/[0.1] sm:px-10">
         {/* Top act: Cinematic headline + structured nav columns */}
-        <div className="grid gap-14 pt-24 pb-16 sm:pt-32 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-10 pt-14 pb-10 sm:gap-14 sm:pt-32 sm:pb-16 lg:grid-cols-12 lg:gap-10">
           {/* Left: Closing statement + single pure-white inverse CTA */}
-          <div className="flex flex-col items-start gap-8 lg:col-span-7">
-            <h2 className="max-w-[14ch] text-[42px] font-medium leading-[1.03] tracking-[-0.038em] text-balance sm:text-[56px] lg:text-[66px]">
+          <div className="flex min-w-0 flex-col items-start gap-6 sm:gap-8 lg:col-span-7">
+            <h2 className="max-w-[14ch] text-[36px] font-medium leading-[1.04] tracking-[-0.038em] text-balance sm:text-[56px] lg:text-[66px]">
               <span className="block text-[#FAF6F2]/50">Every layer.</span>
               <span className="block text-[#FAF6F2]">Finally quiet.</span>
             </h2>
 
             <p className="max-w-[44ch] text-[15px] leading-[1.6] text-[#DFCCC3]">
-              Stop juggling paid GUIs, raw JSON boxes, and sluggish browser shells.
-              Inspect PostgreSQL and MongoDB in one fast, open-source workbench.
+              Stop juggling paid GUIs, raw JSON boxes, and sluggish Electron shells.
+              Inspect PostgreSQL and MongoDB in one fast, native, open-source workbench.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex w-full flex-col gap-2.5 pt-1 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <a
                 href="#download"
-                className="inline-flex h-11 items-center gap-2 rounded-md bg-[#FAF6F2] px-5 text-[14px] font-medium text-[#140604] transition-all hover:bg-white active:scale-[0.98]"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#FAF6F2] px-5 text-[14px] font-medium text-[#140604] transition-all hover:bg-white active:scale-[0.98] sm:w-auto"
               >
                 <span>Download Strata</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.85} />
@@ -188,7 +188,7 @@ export function Footer() {
                 href={LINKS.repo}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-11 items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-4 text-[13.5px] font-medium text-[#FAF6F2] transition-colors hover:border-white/30 hover:bg-white/[0.09]"
+                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-4 text-[13.5px] font-medium text-[#FAF6F2] transition-colors hover:border-white/30 hover:bg-white/[0.09] sm:w-auto"
               >
                 <span>Star on GitHub</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#F2B7A0]" strokeWidth={1.7} />

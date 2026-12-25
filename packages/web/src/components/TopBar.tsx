@@ -77,6 +77,7 @@ export function TopBar({
       )}
 
       <div
+        data-tauri-drag-region
         className={`flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] app-drag-region ${
           isMacDesktop ? 'h-[40px] pl-[94px] pr-2.5' : 'h-[38px] px-2.5'
         }`}

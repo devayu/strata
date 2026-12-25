@@ -7,13 +7,13 @@
 - `packages/shared` (`@strata/shared`) — Domain types, Zod schemas, URI parser, destructive-query classifier, CSV/JSON/flattening utilities.
 - `packages/server` (`@strata/server`) — Hono HTTP API running on Node 24 / Bun, managing PostgreSQL (`pg`) & MongoDB (`mongodb`) connection pools, encrypted local connection storage (`~/.strata/store.json`), query history, saved queries, and production static web serving.
 - `packages/web` (`@strata/web`) — React 19 + Vite + Tailwind CSS v4 + CodeMirror 6 workspace UI.
-- `packages/desktop` (`@strata/desktop`) — Electron shell (macOS `.dmg`/`.zip` + Windows NSIS/portable) that boots `@strata/server` on an ephemeral `127.0.0.1` loopback port with a per-session random `X-Strata-Token` header.
+- `packages/desktop` (`@strata/desktop`) — Native **Rust + Tauri v2** desktop app (macOS `.dmg` + Windows NSIS `.exe`, ~4.5 MB download) embedding an in-process Axum HTTP API (`tokio-postgres` + `mongodb` + AES-256-GCM `~/.strata/store.json`) on `127.0.0.1:0` with a per-session random `X-Strata-Token` header.
 
 ## Runtime Modes
 
 1. **Web Dev**: Server on `http://localhost:3456`, Vite dev server on `http://localhost:5173` proxying `/api/*` to `http://localhost:3456`.
 2. **Web Production / Docker**: `@strata/server` listens on `PORT` (default `3456`) and serves `packages/web/dist` for non-API routes with SPA fallback.
-3. **Desktop (Electron)**: Main process starts `@strata/server` on `127.0.0.1:0` with `STRATA_AUTH_TOKEN=<random-hex>`, injects `{ apiBaseUrl, authToken, platform }` via `preload.cjs` (`window.strataDesktop`), and loads the UI.
+3. **Desktop (Rust + Tauri v2)**: Native Rust binary boots an embedded Axum API on `127.0.0.1:0` with a per-session random `X-Strata-Token`, injects `{ apiBaseUrl, authToken, platform, onMenuAction }` via Tauri `initialization_script` (`window.strataDesktop`), and renders `packages/web/dist` in the OS native WebView (`WKWebView` on macOS, `WebView2` on Windows).
 
 ## REST API Contract
 

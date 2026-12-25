@@ -72,14 +72,14 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
   return (
     <section id="download" aria-label="Download and self-host Strata" className="border-t border-[#EAE6E1]">
       {/* Header */}
-      <div className="border-b border-[#EAE6E1] px-5 py-12 sm:px-8 sm:py-16">
-        <div className="grid gap-6 md:grid-cols-12 md:items-end">
-          <h2 className="text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] text-[#141210] [text-wrap:balance] sm:text-[34px] md:col-span-7">
+      <div className="border-b border-[#EAE6E1] px-4 py-10 sm:px-8 sm:py-16">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-12 md:items-end">
+          <h2 className="min-w-0 text-[26px] leading-[1.15] font-semibold tracking-[-0.025em] text-[#141210] [text-wrap:balance] sm:text-[34px] md:col-span-7">
             Install on desktop or run locally in seconds.
           </h2>
-          <p className="max-w-[44ch] text-[15px] leading-[1.6] text-[#5C5650] [text-wrap:pretty] md:col-span-5">
-            Desktop previews for macOS and Windows ship from GitHub Releases while we prepare signed
-            installers and a faster native Rust shell, or self-host the web workbench on port{' '}
+          <p className="min-w-0 max-w-[44ch] text-[15px] leading-[1.6] text-[#5C5650] [text-wrap:pretty] md:col-span-5">
+            Native Rust + Tauri v2 desktop builds for macOS and Windows ship from GitHub Releases
+            while we finalize code signing, or self-host the web workbench on port{' '}
             <code className="rounded bg-[#F7F5F2] px-1.5 py-0.5 font-mono text-[13px] text-[#141210]">
               3456
             </code>
@@ -92,7 +92,7 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
       <div className="grid divide-y divide-[#EAE6E1] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
         {/* Column 1: macOS Desktop */}
         <div
-          className={`flex flex-col justify-between p-6 sm:p-8 ${
+          className={`flex min-w-0 flex-col justify-between p-5 sm:p-8 ${
             platform === 'macos' ? 'bg-[#FFFBF9]' : 'bg-white'
           }`}
         >
@@ -111,8 +111,8 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
             </div>
 
             <p className="mt-2.5 text-[14px] leading-[1.55] text-[#5C5650]">
-              Disk images and zip archives for Apple Silicon and Intel Macs. Unsigned preview while
-              Apple notarization is in progress.
+              Native Rust + Tauri v2 disk images (~4.5 MB) for Apple Silicon and Intel Macs.
+              Unsigned preview while Apple notarization is in progress.
             </p>
 
             {/* Download links */}
@@ -131,7 +131,7 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
                   <Download className="h-3.5 w-3.5" strokeWidth={1.7} />
                   Apple Silicon
                 </span>
-                <span className="font-mono text-[11.5px] opacity-75">arm64 .dmg</span>
+                <span className="font-mono text-[11.5px] opacity-75">aarch64 .dmg</span>
               </a>
 
               <a
@@ -148,10 +148,10 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
                 href={LINKS.releases}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between rounded-md border border-[#E2DDD7] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#141210] transition-colors hover:border-[#141210]"
+                className="flex items-center justify-between rounded-md border border-transparent px-3.5 py-2 text-[13px] font-medium text-[#5C5650] transition-colors hover:text-[#141210]"
               >
-                <span>Archive</span>
-                <span className="font-mono text-[11.5px] text-[#7D756D]">Universal .zip</span>
+                <span>All GitHub Releases</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.65} />
               </a>
             </div>
           </div>
@@ -167,7 +167,7 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
 
         {/* Column 2: Windows Desktop */}
         <div
-          className={`flex flex-col justify-between p-6 sm:p-8 ${
+          className={`flex min-w-0 flex-col justify-between p-5 sm:p-8 ${
             platform === 'windows' ? 'bg-[#FFFBF9]' : 'bg-white'
           }`}
         >
@@ -186,7 +186,7 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
             </div>
 
             <p className="mt-2.5 text-[14px] leading-[1.55] text-[#5C5650]">
-              Standard NSIS installer with Start Menu shortcut or a standalone portable binary.
+              Native Rust + Tauri v2 NSIS installer using Windows WebView2 (~10 MB download).
             </p>
 
             <div className="mt-6 space-y-2">
@@ -211,16 +211,6 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
                 href={LINKS.releases}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between rounded-md border border-[#E2DDD7] bg-white px-3.5 py-2 text-[13.5px] font-medium text-[#141210] transition-colors hover:border-[#141210]"
-              >
-                <span>Portable Executable</span>
-                <span className="font-mono text-[11.5px] text-[#7D756D]">x64 .exe</span>
-              </a>
-
-              <a
-                href={LINKS.releases}
-                target="_blank"
-                rel="noreferrer"
                 className="flex items-center justify-between rounded-md border border-transparent px-3.5 py-2 text-[13px] font-medium text-[#5C5650] transition-colors hover:text-[#141210]"
               >
                 <span>All GitHub Releases</span>
@@ -237,7 +227,7 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
         {/* Column 3: Web & Self-Hosted */}
         <div
           id="self-host"
-          className={`flex flex-col justify-between p-6 sm:p-8 ${
+          className={`flex min-w-0 flex-col justify-between p-5 sm:p-8 ${
             platform === 'web' ? 'bg-[#FFFBF9]' : 'bg-white'
           }`}
         >

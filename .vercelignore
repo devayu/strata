@@ -2,6 +2,7 @@ node_modules
 .git
 packages/desktop/release
 packages/desktop/dist
+packages/desktop/src-tauri/target
 packages/server/dist
 packages/web/dist
 docker
@@ -9,3 +10,4 @@ docker
 *.zip
 *.exe
 *.blockmap
+

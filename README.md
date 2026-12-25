@@ -19,14 +19,14 @@ docker compose --profile app up --build
 - **Visual MongoDB aggregation**: build `$match`, `$group`, `$sort`, `$project`, and `$lookup` collection joins with structured controls and real field/collection dropdowns (toggle `Visual | JSON` anytime).
 - **One human filter syntax for both engines**: type `status:Pending amount:>=500 has:phone` with live field and sample-value autocomplete — compiles to parameterized SQL on Postgres and BSON `$match` on MongoDB.
 - **Inline redline edits & safe prod guards**: double-click any cell to stage edits (`old` → `new`), commit with `⌘S`, lock production connections read-only, and confirm destructive queries before execution.
-- **Native desktop + web**: ships as a macOS (`.dmg`) and Windows (`.exe`) desktop app via Electron, or runs as a single-port Node/Docker web server.
+- **Native Rust desktop + web**: ships as a blazingly fast macOS (`.dmg`) and Windows (`.exe`) desktop app powered by **Rust + Tauri v2** (native `tokio-postgres` & `mongodb` drivers, zero Electron bloat), or runs as a single-port Node/Docker web server.
 
 ## Download
 
 - **Website & interactive preview**: [strata.offspace.studio](https://strata.offspace.studio)
 - **macOS & Windows installers**: [GitHub Releases](https://github.com/devayu/strata/releases/latest)
 
-> **macOS first-launch note:** Early desktop previews are unsigned while we prepare notarized publishing and a native Rust desktop shell. After dragging `Strata.app` to Applications, clear the quarantine attribute once:
+> **macOS first-launch note:** Early desktop releases are unsigned while Apple notarization is in progress. After dragging `Strata.app` to Applications, clear the quarantine attribute once:
 > ```bash
 > xattr -dr com.apple.quarantine /Applications/Strata.app
 > ```
@@ -40,11 +40,11 @@ bun run db:up
 # Run Hono API (:3456) + React workbench (:5173)
 bun run dev
 
-# Run the Electron desktop app
-bun run build:desktop
-bun --filter @strata/desktop start
+# Run the native Rust + Tauri desktop app (requires Rust toolchain)
+bun run build:web
+bun --filter @strata/desktop dev
 
-# Package desktop installers locally
+# Package native desktop installers locally
 bun --filter @strata/desktop package:mac
 bun --filter @strata/desktop package:win
 ```
