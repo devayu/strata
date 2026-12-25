@@ -1,0 +1,7 @@
+{
+  "framework": "vite",
+  "installCommand": "bun install",
+  "buildCommand": "bun --filter @strata/landing build",
+  "outputDirectory": "packages/landing/dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

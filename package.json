@@ -1,0 +1,32 @@
+{
+  "name": "strata",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Intuitive, open-source Web & Desktop (macOS/Windows) GUI for MongoDB and PostgreSQL",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c amber,cyan \"bun run dev:server\" \"bun run dev:web\"",
+    "dev:server": "bun --filter @strata/server dev",
+    "dev:web": "bun --filter @strata/web dev",
+    "dev:landing": "bun --filter @strata/landing dev",
+    "dev:desktop": "bun --filter @strata/desktop dev",
+    "build:shared": "bun --filter @strata/shared build",
+    "build:server": "bun --filter @strata/server build",
+    "build:web": "bun --filter @strata/web build",
+    "build:landing": "bun --filter @strata/landing build",
+    "build:desktop": "bun run build && bun --filter @strata/desktop build",
+    "build": "bun run build:shared && bun run build:server && bun run build:web && bun run build:landing",
+    "start:web": "bun run build:shared && bun run build:server && bun run build:web && NODE_ENV=production node packages/server/dist/index.js",
+    "typecheck": "bun --filter @strata/shared typecheck && bun --filter @strata/server typecheck && bun --filter @strata/web typecheck && bun --filter @strata/landing typecheck && bun --filter @strata/desktop typecheck",
+    "test": "bun test",
+    "db:up": "docker compose up -d postgres mongodb",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d postgres mongodb"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}

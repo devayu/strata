@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Switzer", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-paper: #ffffff;
+  --color-stone-warm: #f7f5f2;
+  --color-stone-pill: #efece8;
+  --color-hairline: #eae6e1;
+  --color-ink: #141210;
+  --color-ink-secondary: #5c5650;
+  --color-ink-muted: #9e9790;
+  --color-vermilion: #d63f18;
+  --color-vermilion-bright: #e5481f;
+  --color-oxblood: #1a0704;
+  --color-oxblood-mid: #380b05;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: #d63f18;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid #d63f18;
+    outline-offset: 2px;
+  }
+
+  a,
+  button {
+    text-underline-offset: 3px;
+  }
+}
+
+/* Signature Oxblood-to-Vermilion diagonal strata beam stage */
+.strata-beam-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: #1a0704;
+  background-image:
+    /* Sheared luminous peach-white architectural plane */
+    linear-gradient(
+      128deg,
+      rgba(26, 7, 4, 0) 0%,
+      rgba(26, 7, 4, 0) 44%,
+      rgba(201, 56, 20, 0.32) 54%,
+      rgba(229, 72, 31, 0.78) 62%,
+      rgba(255, 224, 206, 0.92) 69%,
+      rgba(255, 245, 238, 0.96) 71.5%,
+      rgba(201, 56, 20, 0.65) 75%,
+      rgba(56, 11, 5, 0.85) 85%,
+      rgba(26, 7, 4, 1) 100%
+    ),
+    /* Secondary sheared strata ridge */
+    linear-gradient(
+      138deg,
+      rgba(26, 7, 4, 0.95) 0%,
+      rgba(56, 11, 5, 0.9) 34%,
+      rgba(148, 34, 12, 0.55) 56%,
+      rgba(26, 7, 4, 0.95) 84%
+    ),
+    /* Deep warm radial ember core */
+    radial-gradient(
+      ellipse 70% 60% at 72% 28%,
+      rgba(214, 63, 24, 0.52) 0%,
+      rgba(56, 11, 5, 0.25) 55%,
+      rgba(26, 7, 4, 0) 100%
+    );
+}
+
+.strata-footer-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: #1a0704;
+  background-image:
+    linear-gradient(
+      130deg,
+      rgba(26, 7, 4, 1) 0%,
+      rgba(36, 9, 5, 0.98) 52%,
+      rgba(82, 18, 8, 0.88) 76%,
+      rgba(176, 46, 16, 0.62) 92%,
+      rgba(229, 72, 31, 0.48) 100%
+    ),
+    radial-gradient(
+      ellipse 60% 90% at 92% 100%,
+      rgba(214, 63, 24, 0.34) 0%,
+      rgba(26, 7, 4, 0) 70%
+    );
+}
+
+/* Subtle SVG fractal noise grain layer */
+.strata-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Subtle custom scrollbars for code/table overflow */
+.strata-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.strata-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.strata-scroll::-webkit-scrollbar-thumb {
+  background: #ded9d3;
+  border-radius: 999px;
+}
+
+.strata-scroll::-webkit-scrollbar-thumb:hover {
+  background: #bfb8b0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes peekEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-peek-enter {
+  animation: peekEnter 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

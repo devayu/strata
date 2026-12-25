@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#d97706"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">DS</text>
+  <defs>
+    <linearGradient id="oxblood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d0704"/>
+      <stop offset="68%" stop-color="#2e0b06"/>
+      <stop offset="100%" stop-color="#b83412"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#oxblood)"/>
+  <polygon points="15,28 47,12 47,21 15,37" fill="#faf6f2"/>
+  <polygon points="15,40 43,26 43,34 15,48" fill="#faf6f2" fill-opacity="0.86"/>
+  <polygon points="21,49 49,35 49,43 21,57" fill="#e0471e"/>
 </svg>

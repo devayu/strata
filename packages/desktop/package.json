@@ -1,0 +1,26 @@
+{
+  "name": "@strata/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-platform Electron desktop shell (macOS & Windows) for strata",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build:ts": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "node scripts/dev.mjs",
+    "start": "electron .",
+    "build": "bun run build:ts",
+    "package:mac": "bun run build:ts && electron-builder --mac",
+    "package:win": "bun run build:ts && electron-builder --win",
+    "package:all": "bun run build:ts && electron-builder --mac --win"
+  },
+  "dependencies": {
+    "@strata/server": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.25.0"
+  }
+}

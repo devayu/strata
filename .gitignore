@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+release/
+out/
+coverage/
+.env
+.env.local
+.env.*.local
+.strata/
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

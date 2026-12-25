@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  html.light {
+    color-scheme: light;
+    /* Architectural Paper, Jet Ink & Vermilion */
+    --bg-canvas: #ffffff;
+    --bg-surface: #f7f5f2;
+    --bg-elevated: #efece8;
+    --bg-hover: #eae6e1;
+    --bg-active: #e3ded7;
+    --border-subtle: #ebe7e2;
+    --border-strong: #d8d2ca;
+    --border-grid: rgba(20, 18, 16, 0.068);
+    --text-primary: #141210;
+    --text-secondary: #5c5650;
+    --text-muted: #9e9790;
+    /* Signature Vermilion Ember */
+    --accent: #d63f18;
+    --accent-hover: #bc3310;
+    --accent-soft: rgba(214, 63, 24, 0.09);
+    --accent-fg: #ffffff;
+    /* Swiss editorial primary CTA (jet ink on light paper) */
+    --cta-bg: #141210;
+    --cta-hover: #292522;
+    --cta-fg: #ffffff;
+    /* Restrained data syntax tinting */
+    --syn-number: #b83a14;
+    --syn-bool-true: #1c7c4d;
+    --syn-bool-false: #b42d3a;
+    --syn-oid: #1e6b6b;
+    --syn-date: #736b63;
+    /* Environment states */
+    --env-local: #1c7c4d;
+    --env-local-soft: rgba(28, 124, 77, 0.1);
+    --env-dev: #2563eb;
+    --env-dev-soft: rgba(37, 99, 235, 0.09);
+    --env-staging: #c2510c;
+    --env-staging-soft: rgba(194, 81, 12, 0.1);
+    --env-prod: #d63f18;
+    --env-prod-soft: rgba(214, 63, 24, 0.1);
+    --danger: #c62828;
+    --danger-soft: rgba(198, 40, 40, 0.09);
+    --success: #1c7c4d;
+    --success-soft: rgba(28, 124, 77, 0.1);
+    --scrollbar-thumb: rgba(20, 18, 16, 0.14);
+    --scrollbar-thumb-hover: rgba(20, 18, 16, 0.28);
+    --shadow-popover: 0 18px 44px rgba(20, 18, 16, 0.11), 0 2px 8px rgba(20, 18, 16, 0.05);
+    --shadow-sheet: 0 24px 60px rgba(20, 6, 4, 0.24), 0 4px 14px rgba(20, 6, 4, 0.12);
+  }
+
+  html.dark {
+    color-scheme: dark;
+    /* Deep Obsidian with subtle Oxblood warmth + Luminous Vermilion */
+    --bg-canvas: #0d0a09;
+    --bg-surface: #14100f;
+    --bg-elevated: #1d1715;
+    --bg-hover: #251d1a;
+    --bg-active: #2e2420;
+    --border-subtle: rgba(255, 244, 238, 0.085);
+    --border-strong: rgba(255, 244, 238, 0.16);
+    --border-grid: rgba(255, 244, 238, 0.06);
+    --text-primary: #faf7f5;
+    --text-secondary: #b9aea9;
+    --text-muted: #847772;
+    /* Luminous Vermilion Ember */
+    --accent: #e5481f;
+    --accent-hover: #f25a32;
+    --accent-soft: rgba(229, 72, 31, 0.15);
+    --accent-fg: #ffffff;
+    /* Primary CTA (crisp alabaster white on obsidian) */
+    --cta-bg: #faf7f5;
+    --cta-hover: #ffffff;
+    --cta-fg: #0d0a09;
+    /* Restrained warm data syntax tinting */
+    --syn-number: #f29a6b;
+    --syn-bool-true: #6cc997;
+    --syn-bool-false: #f07582;
+    --syn-oid: #76c7c0;
+    --syn-date: #a69993;
+    /* Environment states */
+    --env-local: #6cc997;
+    --env-local-soft: rgba(108, 201, 151, 0.13);
+    --env-dev: #7ab8f5;
+    --env-dev-soft: rgba(122, 184, 245, 0.13);
+    --env-staging: #f29a4b;
+    --env-staging-soft: rgba(242, 154, 75, 0.14);
+    --env-prod: #ff6238;
+    --env-prod-soft: rgba(255, 98, 56, 0.16);
+    --danger: #ff6b6b;
+    --danger-soft: rgba(255, 107, 107, 0.14);
+    --success: #6cc997;
+    --success-soft: rgba(108, 201, 151, 0.13);
+    --scrollbar-thumb: rgba(255, 244, 238, 0.14);
+    --scrollbar-thumb-hover: rgba(255, 244, 238, 0.28);
+    --shadow-popover: 0 24px 56px rgba(0, 0, 0, 0.68), 0 4px 14px rgba(0, 0, 0, 0.45);
+    --shadow-sheet: 0 28px 70px rgba(0, 0, 0, 0.62), 0 6px 18px rgba(0, 0, 0, 0.4);
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    line-height: 1.48;
+    letter-spacing: -0.006em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--accent);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 1px;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle ambient diagonal vermilion sheen — felt, never competing with the input */
+.strata-ambient {
+  background-image:
+    radial-gradient(
+      640px 420px at 88% 8%,
+      rgba(224, 71, 30, 0.14) 0%,
+      rgba(140, 30, 10, 0.06) 44%,
+      transparent 76%
+    ),
+    linear-gradient(
+      148deg,
+      transparent 0%,
+      transparent 66%,
+      rgba(224, 71, 30, 0.05) 78%,
+      transparent 94%
+    );
+}
+
+html.light .strata-ambient {
+  background-image:
+    radial-gradient(
+      620px 380px at 88% 6%,
+      rgba(214, 63, 24, 0.065) 0%,
+      rgba(214, 63, 24, 0.02) 45%,
+      transparent 75%
+    );
+}
+
+/* Elevated hero focus ring for the primary URI input */
+.strata-uri-box {
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+html.light .strata-uri-box {
+  box-shadow:
+    0 10px 28px rgba(20, 18, 16, 0.07),
+    0 1px 2px rgba(20, 18, 16, 0.04);
+}
+
+.strata-uri-box:focus-within {
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+html.light .strata-uri-box:focus-within {
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    0 12px 30px rgba(20, 18, 16, 0.08);
+}
+
+/* Desktop window drag regions */
+.app-drag-region {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* CodeMirror refinements */
+.cm-editor {
+  height: 100%;
+  font-family: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace !important;
+  font-size: 12.5px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+
+.cm-scroller {
+  overflow: auto;
+  font-family: inherit !important;
+}
+
+/* Hairline architectural data table */
+.strata-grid {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.strata-grid th {
+  border-right: 1px solid var(--border-grid);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.strata-grid td {
+  border-right: 1px solid var(--border-grid);
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.strata-grid th:last-child,
+.strata-grid td:last-child {
+  border-right: none;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.72; }
+}
+
+.skeleton {
+  background: var(--bg-elevated);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+  border-radius: 3px;
+}
