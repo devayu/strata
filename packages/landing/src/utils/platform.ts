@@ -46,7 +46,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
 
 export const LINKS = {
   domain: 'https://strata.offspace.studio',
-  repo: 'https://github.com/devayu/db-studio',
-  releases: 'https://github.com/devayu/db-studio/releases/latest',
-  license: 'https://github.com/devayu/db-studio/blob/main/LICENSE',
+  repo: 'https://github.com/devayu/strata',
+  releases: 'https://github.com/devayu/strata/releases/latest',
+  license: 'https://github.com/devayu/strata/blob/main/LICENSE',
 } as const;

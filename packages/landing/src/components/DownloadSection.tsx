@@ -15,7 +15,7 @@ interface DownloadSectionProps {
 }
 
 const MAC_BUILD_CMD =
-  'git clone https://github.com/devayu/db-studio && cd db-studio && bun install && bun run build:desktop && bun --filter @strata/desktop package:mac';
+  'git clone https://github.com/devayu/strata && cd strata && bun install && bun run build:desktop && bun --filter @strata/desktop package:mac';
 const WIN_BUILD_CMD = 'bun --filter @strata/desktop package:win';
 const DOCKER_CMD = 'docker compose --profile app up --build';
 const LOCAL_WEB_CMD = 'bun run start:web';
