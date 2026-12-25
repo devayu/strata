@@ -19,7 +19,7 @@ export function App() {
         : 'Download Strata';
 
   return (
-    <div className="min-h-screen bg-white text-[#141210]">
+    <div id="top" className="min-h-screen bg-white text-[#141210]">
       <Navbar />
 
       <main className="mx-auto max-w-[1120px] border-x border-[#EAE6E1]">
@@ -72,7 +72,7 @@ export function App() {
           </div>
 
           {/* Live Interactive Strata Preview inside signature Oxblood-to-Vermilion diagonal beam stage */}
-          <div className="mt-12 sm:mt-14">
+          <div id="preview" className="mt-12 sm:mt-14 scroll-mt-16">
             <InteractiveWorkbench />
           </div>
         </section>
