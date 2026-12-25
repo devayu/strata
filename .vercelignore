@@ -1,0 +1,11 @@
+node_modules
+.git
+packages/desktop/release
+packages/desktop/dist
+packages/server/dist
+packages/web/dist
+docker
+*.dmg
+*.zip
+*.exe
+*.blockmap

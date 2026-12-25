@@ -446,12 +446,12 @@ function buildApplicationMenu(): void {
       role: 'help',
       submenu: [
         {
-          label: 'About strata',
+          label: 'About Strata',
           click: () => {
             void dialog.showMessageBox({
               type: 'info',
-              title: 'About strata',
-              message: 'strata',
+              title: 'About Strata',
+              message: 'Strata',
               detail: `Version ${app.getVersion()}\nCross-platform GUI for PostgreSQL and MongoDB.`,
             });
           },
@@ -477,12 +477,12 @@ function createMainWindow(): BrowserWindow {
     minWidth: MIN_WINDOW_WIDTH,
     minHeight: MIN_WINDOW_HEIGHT,
     show: false,
-    title: 'strata',
+    title: 'Strata',
     backgroundColor: WINDOW_BG_COLOR,
     ...(isMac
       ? {
           titleBarStyle: 'hiddenInset' as const,
-          trafficLightPosition: { x: 14, y: 14 },
+          trafficLightPosition: { x: 14, y: 12 },
         }
       : {}),
     ...(isWin
