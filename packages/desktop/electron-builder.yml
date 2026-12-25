@@ -47,7 +47,8 @@ mac:
         - x64
 
 dmg:
-  title: "${productName} ${version}"
+  title: "${productName} ${version} ${arch}"
+  backgroundColor: "#140503"
   contents:
     - x: 140
       y: 220
