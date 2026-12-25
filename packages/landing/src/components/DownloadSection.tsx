@@ -14,6 +14,7 @@ interface DownloadSectionProps {
   platform: DetectedPlatform;
 }
 
+const MAC_GATEKEEPER_CMD = 'xattr -dr com.apple.quarantine /Applications/Strata.app';
 const MAC_BUILD_CMD =
   'git clone https://github.com/devayu/strata && cd strata && bun install && bun run build:desktop && bun --filter @strata/desktop package:mac';
 const WIN_BUILD_CMD = 'bun --filter @strata/desktop package:win';
@@ -77,8 +78,8 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
             Install on desktop or run locally in seconds.
           </h2>
           <p className="max-w-[44ch] text-[15px] leading-[1.6] text-[#5C5650] [text-wrap:pretty] md:col-span-5">
-            Native Electron installers for macOS and Windows ship from GitHub Releases, or self-host
-            the identical web workspace on port{' '}
+            Desktop previews for macOS and Windows ship from GitHub Releases while we prepare signed
+            installers and a faster native Rust shell, or self-host the web workbench on port{' '}
             <code className="rounded bg-[#F7F5F2] px-1.5 py-0.5 font-mono text-[13px] text-[#141210]">
               3456
             </code>
@@ -110,7 +111,8 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
             </div>
 
             <p className="mt-2.5 text-[14px] leading-[1.55] text-[#5C5650]">
-              Signed-ready disk images and zip archives for Apple Silicon and Intel Macs.
+              Disk images and zip archives for Apple Silicon and Intel Macs. Unsigned preview while
+              Apple notarization is in progress.
             </p>
 
             {/* Download links */}
@@ -154,7 +156,11 @@ export function DownloadSection({ platform }: DownloadSectionProps) {
             </div>
           </div>
 
-          <div className="mt-7 border-t border-[#EFECE8] pt-5">
+          <div className="mt-7 space-y-4 border-t border-[#EFECE8] pt-5">
+            <CommandSnippet
+              label="First launch on macOS (clears unsigned quarantine)"
+              command={MAC_GATEKEEPER_CMD}
+            />
             <CommandSnippet label="Build from source (macOS)" command={MAC_BUILD_CMD} />
           </div>
         </div>

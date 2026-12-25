@@ -26,6 +26,11 @@ docker compose --profile app up --build
 - **Website & interactive preview**: [strata.offspace.studio](https://strata.offspace.studio)
 - **macOS & Windows installers**: [GitHub Releases](https://github.com/devayu/strata/releases/latest)
 
+> **macOS first-launch note:** Early desktop previews are unsigned while we prepare notarized publishing and a native Rust desktop shell. After dragging `Strata.app` to Applications, clear the quarantine attribute once:
+> ```bash
+> xattr -dr com.apple.quarantine /Applications/Strata.app
+> ```
+
 ## Local Development
 
 ```bash
