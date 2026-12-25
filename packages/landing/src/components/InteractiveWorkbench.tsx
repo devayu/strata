@@ -568,7 +568,7 @@ export function InteractiveWorkbench() {
 
         {/* TAB 1: MongoDB Collection & Implicit Reference Peek */}
         {activeTab === 'mongo' && (
-          <div className="relative flex min-h-[395px] flex-col">
+          <div className="relative flex h-[476px] flex-col overflow-hidden sm:h-[448px]">
             {/* Unified Human Filter Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#EAE6E1] bg-white px-3.5 py-2.5">
               <div className="flex min-w-[220px] flex-1 items-center gap-2 rounded-md border border-[#E2DDD7] bg-[#FAF9F7] px-2.5 py-1.5 focus-within:border-[#141210] focus-within:bg-white">
@@ -662,7 +662,7 @@ export function InteractiveWorkbench() {
 
             {/* Main Content Area: Table or Schema */}
             {mongoView === 'table' ? (
-              <div className="strata-scroll relative flex-1 overflow-x-auto">
+              <div className="strata-scroll relative min-h-0 flex-1 overflow-auto">
                 <table className="w-full min-w-[660px] border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[#EAE6E1] bg-[#FAF9F7] text-[11px] font-medium uppercase tracking-[0.04em] text-[#7D756D]">
@@ -845,7 +845,7 @@ export function InteractiveWorkbench() {
               </div>
             ) : (
               /* Compact Schema View */
-              <div className="strata-scroll flex-1 overflow-x-auto">
+              <div className="strata-scroll min-h-0 flex-1 overflow-auto">
                 <table className="w-full min-w-[540px] border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[#EAE6E1] bg-[#FAF9F7] text-[11px] font-medium uppercase tracking-[0.04em] text-[#7D756D]">
@@ -895,11 +895,11 @@ export function InteractiveWorkbench() {
             )}
 
             {/* Status Footer Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE6E1] bg-[#FAF9F7] px-3.5 py-2 font-mono text-[11px] text-[#7D756D]">
-              <span className="tabular-nums">
+            <div className="flex h-[42px] shrink-0 items-center justify-between gap-2 border-t border-[#EAE6E1] bg-[#FAF9F7] px-3.5 font-mono text-[11px] text-[#7D756D]">
+              <span className="truncate tabular-nums">
                 Showing {filteredDocs.length} of {ACCESS_REQUESTS.length} docs · 3.1ms
               </span>
-              <span>
+              <span className="hidden truncate sm:inline">
                 {mongoView === 'table'
                   ? 'Click ↗ trips on any tripId to peek the linked document'
                   : 'Sampled 18 documents · 1 implicit ObjectId ref detected'}
@@ -910,43 +910,43 @@ export function InteractiveWorkbench() {
 
         {/* TAB 2: PostgreSQL Table & Fairhand Inline Redline Staged Edits */}
         {activeTab === 'postgres' && (
-          <div className="flex min-h-[395px] flex-col">
+          <div className="relative flex h-[476px] flex-col overflow-hidden sm:h-[448px]">
             {/* Query Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE6E1] bg-[#FAF9F7] px-3.5 py-2.5">
-              <div className="flex items-center gap-2 font-mono text-[11.5px] text-[#5C5650]">
-                <span className="rounded bg-[#EFECE8] px-1.5 py-0.5 text-[10.5px] text-[#141210]">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#EAE6E1] bg-[#FAF9F7] px-3.5 py-2.5">
+              <div className="flex min-w-0 items-center gap-2 font-mono text-[11.5px] text-[#5C5650]">
+                <span className="shrink-0 rounded bg-[#EFECE8] px-1.5 py-0.5 text-[10.5px] text-[#141210]">
                   SQL
                 </span>
-                <span>
+                <span className="truncate">
                   SELECT id, order_no, customer_email, total_cents, status FROM{' '}
                   <span className="text-[#141210]">orders</span> ORDER BY id ASC LIMIT 50;
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-[#8E867E]">
+              <span className="hidden shrink-0 font-mono text-[11px] text-[#8E867E] lg:inline">
                 Click any <span className="text-[#D63F18]">status</span> cell to stage an inline
                 edit
               </span>
             </div>
 
             {readOnlyWarning && (
-              <div className="border-b border-[#D63F18]/25 bg-[#FFF6F2] px-3.5 py-1.5 text-[12px] text-[#D63F18]">
+              <div className="animate-peek-enter absolute inset-x-3 top-12 z-30 rounded-md border border-[#D63F18]/35 bg-[#FFF6F2] px-3.5 py-2 text-[12px] text-[#D63F18] shadow-sm">
                 Read-Only lock is active. Unlock in the top-right chrome to edit or commit changes.
               </div>
             )}
 
             {/* Data Grid */}
-            <div className="strata-scroll flex-1 overflow-x-auto">
-              <table className="w-full min-w-[640px] border-collapse text-left">
+            <div className="strata-scroll min-h-0 flex-1 overflow-auto">
+              <table className="w-full min-w-[680px] border-collapse text-left">
                 <thead>
                   <tr className="border-b border-[#EAE6E1] bg-[#FAF9F7] text-[11px] font-medium uppercase tracking-[0.04em] text-[#7D756D]">
-                    <th className="px-3.5 py-2 font-mono font-medium">id</th>
-                    <th className="px-3.5 py-2 font-mono font-medium">order_no</th>
+                    <th className="w-[64px] px-3.5 py-2 font-mono font-medium">id</th>
+                    <th className="w-[104px] px-3.5 py-2 font-mono font-medium">order_no</th>
                     <th className="px-3.5 py-2 font-mono font-medium">customer_email</th>
-                    <th className="px-3.5 py-2 text-right font-mono font-medium">total</th>
-                    <th className="px-3.5 py-2 font-mono font-medium">
+                    <th className="w-[96px] px-3.5 py-2 text-right font-mono font-medium">total</th>
+                    <th className="w-[205px] px-3.5 py-2 font-mono font-medium">
                       status <span className="normal-case text-[#D63F18]">· editable</span>
                     </th>
-                    <th className="px-3.5 py-2 font-mono font-medium">updated_at</th>
+                    <th className="w-[138px] px-3.5 py-2 font-mono font-medium">updated_at</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EFECE8] text-[12.5px]">
@@ -1062,9 +1062,9 @@ export function InteractiveWorkbench() {
               </table>
             </div>
 
-            {/* Optional SQL Preview Drawer */}
+            {/* Optional SQL Preview Overlay Drawer (zero layout shift) */}
             {showSqlPreview && stagedSqlLines.length > 0 && (
-              <div className="border-t border-[#EAE6E1] bg-[#141210] px-3.5 py-2.5 font-mono text-[11.5px] text-[#EAE6E1]">
+              <div className="animate-peek-enter absolute inset-x-0 bottom-[42px] z-20 max-h-[140px] overflow-y-auto border-t border-[#38332E] bg-[#141210] px-3.5 py-2.5 font-mono text-[11.5px] text-[#EAE6E1] shadow-[0_-12px_28px_rgba(0,0,0,0.22)]">
                 {stagedSqlLines.map((line) => (
                   <div key={line} className="leading-relaxed">
                     {line}
@@ -1073,8 +1073,8 @@ export function InteractiveWorkbench() {
               </div>
             )}
 
-            {/* Live Staging Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE6E1] bg-[#FAF9F7] px-3.5 py-2.5">
+            {/* Live Staging Bar (locked 42px height) */}
+            <div className="flex h-[42px] shrink-0 items-center justify-between gap-2 border-t border-[#EAE6E1] bg-[#FAF9F7] px-3.5">
               {stagedCount > 0 ? (
                 <>
                   <div className="flex items-center gap-2.5">
@@ -1134,9 +1134,9 @@ export function InteractiveWorkbench() {
 
         {/* TAB 3: Visual Aggregation Builder */}
         {activeTab === 'aggregation' && (
-          <div className="flex min-h-[395px] flex-col">
+          <div className="flex h-[476px] flex-col overflow-hidden sm:h-[448px]">
             {/* Aggregation Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE6E1] bg-white px-3.5 py-2.5">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#EAE6E1] bg-white px-3.5 py-2.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[12px] font-medium text-[#141210]">
                   pilot.accessrequests
@@ -1202,9 +1202,9 @@ export function InteractiveWorkbench() {
             </div>
 
             {aggMode === 'visual' ? (
-              <div className="grid flex-1 divide-y divide-[#EAE6E1] md:grid-cols-12 md:divide-x md:divide-y-0">
+              <div className="grid min-h-0 flex-1 divide-y divide-[#EAE6E1] overflow-y-auto md:grid-cols-12 md:divide-x md:divide-y-0 md:overflow-hidden">
                 {/* Left: Pipeline Stage Cards */}
-                <div className="space-y-3 bg-[#FAF9F7] p-4 md:col-span-6">
+                <div className="strata-scroll space-y-3 bg-[#FAF9F7] p-4 md:col-span-6 md:overflow-y-auto">
                   {/* Stage 1: Optional $match */}
                   <div
                     className={`rounded-md border p-3 transition-colors ${
@@ -1311,7 +1311,7 @@ export function InteractiveWorkbench() {
                 </div>
 
                 {/* Right: Live Computed Group Counts */}
-                <div className="flex flex-col justify-between bg-white p-4 md:col-span-6">
+                <div className="strata-scroll flex flex-col justify-between bg-white p-4 md:col-span-6 md:overflow-y-auto">
                   <div>
                     <div className="flex items-center justify-between border-b border-[#EFECE8] pb-2">
                       <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#7D756D]">
@@ -1363,7 +1363,7 @@ export function InteractiveWorkbench() {
               </div>
             ) : (
               /* JSON Mode: Compiled MQL */
-              <div className="flex-1 bg-[#141210] p-4 sm:p-5">
+              <div className="strata-scroll min-h-0 flex-1 overflow-auto bg-[#141210] p-4 sm:p-5">
                 <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-[#9E9790]">
                   <span>db.getCollection(&quot;accessrequests&quot;).aggregate(</span>
                   <span>MongoDB MQL</span>
@@ -1375,9 +1375,9 @@ export function InteractiveWorkbench() {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE6E1] bg-[#FAF9F7] px-3.5 py-2 font-mono text-[11px] text-[#7D756D]">
-              <span>Toggle $match, group field, or sort direction to recompute live</span>
-              <span className="tabular-nums">Total: {aggResults.total} documents</span>
+            <div className="flex h-[42px] shrink-0 items-center justify-between gap-2 border-t border-[#EAE6E1] bg-[#FAF9F7] px-3.5 font-mono text-[11px] text-[#7D756D]">
+              <span className="truncate">Toggle $match, group field, or sort direction to recompute live</span>
+              <span className="shrink-0 tabular-nums">Total: {aggResults.total} documents</span>
             </div>
           </div>
         )}
