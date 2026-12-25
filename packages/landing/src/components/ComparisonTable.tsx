@@ -70,7 +70,7 @@ const ROWS: ComparisonRow[] = [
 function CellContent({ value, highlight = false }: { value: string; highlight?: boolean }) {
   if (value === 'No') {
     return (
-      <span className="inline-flex items-center gap-1 text-[#A69F97]">
+      <span className="relative inline-flex items-center gap-1 text-[#A69F97]">
         <Minus className="h-3.5 w-3.5" strokeWidth={1.65} />
         <span className="sr-only">Not supported</span>
       </span>

@@ -305,7 +305,7 @@ export function FeatureDeepDives() {
                   <span className="font-medium text-[#141210]">PostgreSQL · Parameterized SQL</span>
                   <span>params {activeQuery.postgresParams}</span>
                 </div>
-                <pre className="strata-scroll mt-2 overflow-x-auto rounded bg-[#FAF9F7] px-3 py-2.5 font-mono text-[11.5px] text-[#141210] sm:text-[12px]">
+                <pre className="strata-scroll mt-2 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] sm:whitespace-pre rounded bg-[#FAF9F7] px-3 py-2.5 font-mono text-[11.5px] text-[#141210] sm:text-[12px]">
                   <code>{activeQuery.postgresSql}</code>
                 </pre>
               </div>
@@ -315,7 +315,7 @@ export function FeatureDeepDives() {
                   <span className="font-medium text-[#141210]">MongoDB · BSON $match</span>
                   <span className="text-[#D63F18]">typed operators</span>
                 </div>
-                <pre className="strata-scroll mt-2 overflow-x-auto rounded bg-[#FAF9F7] px-3 py-2.5 font-mono text-[11.5px] text-[#D63F18] sm:text-[12px]">
+                <pre className="strata-scroll mt-2 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] sm:whitespace-pre rounded bg-[#FAF9F7] px-3 py-2.5 font-mono text-[11.5px] text-[#D63F18] sm:text-[12px]">
                   <code>{activeQuery.mongoBson}</code>
                 </pre>
               </div>
