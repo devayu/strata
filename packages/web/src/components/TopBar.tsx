@@ -77,8 +77,8 @@ export function TopBar({
       )}
 
       <div
-        className={`h-[38px] flex items-center justify-between gap-2 px-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] app-drag-region ${
-          isMacDesktop ? 'pl-20' : ''
+        className={`h-[38px] flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] app-drag-region ${
+          isMacDesktop ? 'pl-[88px] pr-2.5' : 'px-2.5'
         }`}
       >
         {/* Left: rail toggle, wordmark, quiet connection context */}
